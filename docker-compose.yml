@@ -1,0 +1,11 @@
+services:
+  recipes:
+    build: .
+    container_name: hellofresh-recipes
+    image: hellofresh-recipes
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: ${TZ:-America/New_York}
+    ports:
+      - "8086:8086"

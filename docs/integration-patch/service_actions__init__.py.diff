@@ -1,0 +1,56 @@
+--- /tmp/claude-1000/-home-rmarchetti3/fa0d6b3c-5d9b-462f-9a90-f3738bb45579/scratchpad/ORIG_sa_init.py	2026-11-30 00:27:45.000000000 +0000
++++ sa_init.py	2026-11-30 15:46:56.000000000 +0000
+@@ -15,6 +15,7 @@
+     DOMAIN,
+     LOGGER,
+ )
++from custom_components.hellofresh.service_actions.get_boxes import async_handle_get_meals_for_week_offset
+ from custom_components.hellofresh.service_actions.get_recipe import async_handle_get_recipe
+ from custom_components.hellofresh.service_actions.search_recipes import async_handle_search_recipes
+ from homeassistant.core import ServiceCall, ServiceResponse, SupportsResponse
+@@ -25,6 +26,7 @@
+ 
+ SERVICE_GET_RECIPE = "get_recipe"
+ SERVICE_SEARCH_RECIPES = "search_recipes"
++SERVICE_GET_BOXES = "get_boxes"
+ 
+ GET_RECIPE_SCHEMA = vol.Schema(
+     {
+@@ -42,6 +44,13 @@
+     }
+ )
+ 
++GET_BOXES_SCHEMA = vol.Schema(
++    {
++        vol.Optional("offset", default=0): vol.All(vol.Coerce(int), vol.Range(min=-8, max=6)),
++        vol.Optional(CONF_CONFIG_ENTRY_ID): cv.string,
++    }
++)
++
+ 
+ async def async_setup_services(hass: HomeAssistant) -> None:
+     """Register HelloFresh service actions."""
+@@ -52,6 +61,9 @@
+     async def handle_search_recipes(call: ServiceCall) -> ServiceResponse:
+         return await async_handle_search_recipes(hass, call)
+ 
++    async def handle_get_boxes(call: ServiceCall) -> ServiceResponse:
++        return await async_handle_get_meals_for_week_offset(hass, call)
++
+     if not hass.services.has_service(DOMAIN, SERVICE_GET_RECIPE):
+         hass.services.async_register(
+             DOMAIN,
+@@ -70,4 +82,13 @@
+             supports_response=SupportsResponse.ONLY,
+         )
+ 
++    if not hass.services.has_service(DOMAIN, SERVICE_GET_BOXES):
++        hass.services.async_register(
++            DOMAIN,
++            SERVICE_GET_BOXES,
++            handle_get_boxes,
++            schema=GET_BOXES_SCHEMA,
++            supports_response=SupportsResponse.ONLY,
++        )
++
+     LOGGER.debug("Services registered for %s", DOMAIN)

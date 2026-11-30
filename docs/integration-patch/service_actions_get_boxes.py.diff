@@ -1,0 +1,11 @@
+--- get_boxes.py	2026-11-30 15:52:00.000000000 +0000
++++ get_boxes.py	2026-11-30 15:52:24.000000000 +0000
+@@ -23,7 +23,7 @@
+         boxes = await async_call_authenticated_from_service(
+             hass,
+             call,
+-            lambda client: client.get_meals_for_week_offset(offset),
++            lambda client: client.async_get_meals_for_week_offset(offset),
+         )
+     except HelloFreshError as err:
+         LOGGER.exception("get_meals_for_week_offset failed")

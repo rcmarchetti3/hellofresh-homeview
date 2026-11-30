@@ -1,0 +1,34 @@
+--- /tmp/claude-1000/-home-rmarchetti3/fa0d6b3c-5d9b-462f-9a90-f3738bb45579/scratchpad/ORIG_services.yaml	2026-11-30 00:27:45.000000000 +0000
++++ services.yaml	2026-11-30 15:47:36.000000000 +0000
+@@ -62,3 +62,31 @@
+       selector:
+         config_entry:
+           integration: hellofresh
++
++get_boxes:
++  name: Get boxes
++  description: >
++    Fetch the selected meals (the box) for a delivery week and return them as
++    structured data for scripts, automations, and AI tools.
++  fields:
++    offset:
++      name: Week offset
++      description: >
++        Weeks after the latest locked delivery. 0 is the box arriving now,
++        1 is the following week's selection.
++      required: false
++      default: 0
++      example: 1
++      selector:
++        number:
++          min: -8
++          max: 6
++          mode: box
++    config_entry_id:
++      name: Config entry ID
++      description: >
++        Optional config entry when multiple HelloFresh accounts are configured
++      required: false
++      selector:
++        config_entry:
++          integration: hellofresh
